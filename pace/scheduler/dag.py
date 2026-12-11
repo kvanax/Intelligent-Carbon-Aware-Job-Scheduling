@@ -1,5 +1,6 @@
 import networkx as nx
 
+
 def build_dag(tasks):
     graph = nx.DiGraph()
     for row in tasks.to_dict("records"):
@@ -13,6 +14,7 @@ def build_dag(tasks):
     if not nx.is_directed_acyclic_graph(graph):
         raise ValueError("Task dependency graph contains a cycle.")
     return graph
+
 
 def topological_tasks(graph):
     return list(nx.topological_sort(graph))

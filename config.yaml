@@ -16,11 +16,14 @@ model:
   model_type: lstm
 simulation:
   workers: 8
+  worker_cpu_cores: 16
+  worker_memory_gb: 64
+  worker_idle_watts: 120
+  worker_peak_watts: 300
+  power_curve_exponent: 1.4
   scheduling_horizon_hours: 12
   carbon_weight: 0.65
   price_weight: 0.20
   congestion_weight: 0.15
   delay_penalty: 0.04
-  carbon_intensity_g_per_kwh: 420
-  energy_kwh_per_cpu_hour: 0.18
   predictor_cpu_watts: 15
