@@ -17,3 +17,6 @@ results/*
 !results/.gitkeep
 *.pt
 *.pth
+
+# Local agent workspace
+.agents/

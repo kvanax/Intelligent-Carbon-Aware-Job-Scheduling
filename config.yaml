@@ -3,6 +3,7 @@ project:
   seed: 42
 data:
   hours: 720
+  simulation_tail_hours: 48
   jobs: 500
   tasks_per_job_min: 2
   tasks_per_job_max: 5
@@ -14,6 +15,8 @@ model:
   batch_size: 32
   learning_rate: 0.001
   model_type: lstm
+  target: queue_length
+  training_cpu_watts: 45
 simulation:
   workers: 8
   worker_cpu_cores: 16
@@ -22,8 +25,9 @@ simulation:
   worker_peak_watts: 300
   power_curve_exponent: 1.4
   scheduling_horizon_hours: 12
-  carbon_weight: 0.65
-  price_weight: 0.20
-  congestion_weight: 0.15
-  delay_penalty: 0.04
+  carbon_weight: 0.45
+  price_weight: 0.10
+  congestion_weight: 0.10
+  deadline_weight: 0.35
+  delay_penalty: 0.06
   predictor_cpu_watts: 15
